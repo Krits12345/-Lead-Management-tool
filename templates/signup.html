@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadFlow Signup</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="auth-shell">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <h1>LeadFlow</h1>
+                <p>Create your account and start managing leads.</p>
+            </div>
+            <form id="signupForm" class="auth-form">
+                <label>Full Name</label>
+                <input id="signupName" type="text" placeholder="Kriti Sharma" required />
+                <label>Email</label>
+                <input id="signupEmail" type="email" placeholder="you@example.com" required />
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input id="signupPassword" type="password" placeholder="Create password" required />
+                    <button type="button" class="password-toggle" data-target="signupPassword">Show</button>
+                </div>
+                <label>Confirm Password</label>
+                <div class="password-wrapper">
+                    <input id="signupConfirm" type="password" placeholder="Confirm password" required />
+                    <button type="button" class="password-toggle" data-target="signupConfirm">Show</button>
+                </div>
+                <div class="form-error hidden" id="signupError"></div>
+                <button id="signupSubmit" class="primary-btn">Create account</button>
+            </form>
+            <p class="auth-footer">Already have an account? <a href="/">Log in</a></p>
+        </div>
+    </div>
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="/static/auth.js"></script>
+</body>
+</html>

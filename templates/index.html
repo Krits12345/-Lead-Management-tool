@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadFlow</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <header>
+            <div>
+                <h1>LeadFlow</h1>
+                <p>Simple lead manager for sales follow-ups.</p>
+            </div>
+            <div class="top-controls">
+                <div class="user-panel">
+                    <span id="userGreeting">Welcome back</span>
+                    <button id="logoutBtn" class="secondary-btn">Logout</button>
+                </div>
+                <div class="actions-row">
+                    <input id="searchInput" type="text" placeholder="Search lead name" />
+                    <button id="addLeadBtn">+ Add New Lead</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="analytics-grid" id="analyticsCards"></div>
+
+        <div class="filters" id="filterButtons"></div>
+
+        <section class="lead-list" id="leadList"></section>
+    </div>
+
+    <div class="modal hidden" id="addLeadModal">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h2>Add New Lead</h2>
+                <button class="close-btn" data-close>&times;</button>
+            </div>
+            <div class="modal-body">
+                <label>Full Name *</label>
+                <input id="leadName" placeholder="e.g., John Doe" />
+                <label>Company (Optional)</label>
+                <input id="leadCompany" placeholder="e.g., Stark Industries" />
+                <label>Phone (Optional)</label>
+                <input id="leadPhone" placeholder="e.g., 555-0123" />
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" data-close>Cancel</button>
+                <button id="saveLeadBtn">Save Lead</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="leadDialog">
+        <div class="modal-panel large">
+            <div class="modal-header">
+                <div>
+                    <h2 id="dialogTitle">Lead Timeline</h2>
+                    <p id="dialogMeta"></p>
+                </div>
+                <button class="close-btn" data-close>&times;</button>
+            </div>
+            <div class="dialog-top">
+                <label>Status</label>
+                <select id="leadStatusSelect"></select>
+            </div>
+            <div class="timeline" id="timelineItems"></div>
+            <div class="ai-suggestions hidden" id="aiSuggestions">
+                <div class="ai-suggestions-title">✨ AI Suggestions</div>
+                <ul id="aiSuggestionList"></ul>
+            </div>
+            <div class="timeline-form">
+                <label>New discussion</label>
+                <textarea id="noteContent" placeholder="Write a note..."></textarea>
+                <div class="followup-row">
+                    <label><input type="checkbox" id="hasFollowup" /> Set follow-up</label>
+                    <input type="datetime-local" id="followupDatetime" disabled />
+                </div>
+                <div class="dialog-actions">
+                    <button class="secondary-btn" data-close>Cancel</button>
+                    <button id="saveNoteBtn">Save Note</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
